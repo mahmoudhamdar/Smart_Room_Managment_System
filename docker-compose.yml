@@ -1,0 +1,66 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - DOCKER_ENV=true
+    ports:
+      - "8000:8080"
+    depends_on:
+     db_service:
+       condition: service_healthy
+     rabbitmq:
+       condition: service_healthy
+    volumes:
+      - ./backend:/app/backend
+    networks:
+      - backend    
+  
+  db_service:
+    image: postgres:17.5-alpine
+    environment:
+      
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: reemdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db_data:/var/lib/postgresql/data  
+    networks:
+      - backend       
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+       
+  rabbitmq:
+      image: rabbitmq:3-management
+      container_name: "RabbitMQ"
+      environment:
+        RABBITMQ_DEFAULT_USER: admin
+        RABBITMQ_DEFAULT_PASS: admin123
+        RABBITMQ_DEFAULT_VHOST: /dev
+      ports:
+        - "5672:5672"
+        - "15672:15672"
+      networks:
+        - backend
+      restart: unless-stopped
+      healthcheck:
+        test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+        interval: 10s
+        timeout: 5s
+        retries: 5 
+volumes:
+  db_data:
+    driver: local
+networks:
+  backend:
+    driver: bridge
+      
+        

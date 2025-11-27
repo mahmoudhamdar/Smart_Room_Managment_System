@@ -1,0 +1,58 @@
+GET http://localhost:8000/api/v1/users
+###
+
+POST localhost:8000/api/v1/users/register
+Content-Type: application/json
+
+{
+    "username": "reem4566",
+    "password": "Vendetta007*",
+    "email": "rm566m@gmail.com",
+    "full_name": "rm hm" 
+}
+###
+POST http://localhost:8000/api/v1/users/login
+Content-Type: application/json
+
+{
+    "username": "reem456",
+    "password": "Vendetta007*"
+}
+###
+
+PUT http://localhost:8000/api/v1/users/update
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZThjN2YyYy1lY2U3LTQyMzEtOWUyYi1kNzRlMWFkMzYwMzgiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3Njk4OTQyNzAsInR5cGUiOiJhY2Nlc3MifQ.2XIVVoRsBGdEBtoGJ7Eu35EIVauUJlVn0nh7mkwHVWE
+
+{
+    "full_name": "SmartManagementSystem hamdar",
+    "username": "rmhm",
+    "email": "rm@gmail.com",
+    "password": "Vendetta007*2"
+}
+###
+GET http://localhost:8000/api/v1/users
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZThjN2YyYy1lY2U3LTQyMzEtOWUyYi1kNzRlMWFkMzYwMzgiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3Njk4OTQzMzcsInR5cGUiOiJhY2Nlc3MifQ.TxoGN3Hi8x4PQg8CEtsx8WtQm7QDOR1CVM3KqY66jKs
+
+###
+
+POST http://localhost:8000/api/v1/rooms/create
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZThjN2YyYy1lY2U3LTQyMzEtOWUyYi1kNzRlMWFkMzYwMzgiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3Njk4OTQzMzcsInR5cGUiOiJhY2Nlc3MifQ.TxoGN3Hi8x4PQg8CEtsx8WtQm7QDOR1CVM3KqY66jKs
+
+{
+  "name": "Conference Room A",
+  "location": "First Floor",
+  "capacity": 20
+}
+###
+GET http://localhost:8000/api/v1/rooms
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZThjN2YyYy1lY2U3LTQyMzEtOWUyYi1kNzRlMWFkMzYwMzgiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3Njk4OTQzMzcsInR5cGUiOiJhY2Nlc3MifQ.TxoGN3Hi8x4PQg8CEtsx8WtQm7QDOR1CVM3KqY66jKs
+
+###
+###
+GET http://localhost:8000/api/v1/rooms/status/Conference Room A
+Content-Type:application/json     
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZThjN2YyYy1lY2U3LTQyMzEtOWUyYi1kNzRlMWFkMzYwMzgiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3Njk4OTQzMzcsInR5cGUiOiJhY2Nlc3MifQ.TxoGN3Hi8x4PQg8CEtsx8WtQm7QDOR1CVM3KqY66jKs
